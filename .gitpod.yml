@@ -1,0 +1,18 @@
+image: gitpod/workspace-full
+
+tasks:
+  - name: Flutter Setup
+    init: |
+      # Flutter kurulumu
+      git clone https://github.com/flutter/flutter.git -b stable $HOME/flutter
+      export PATH="$PATH:$HOME/flutter/bin"
+      flutter doctor
+      
+      # Android lisanslarını kabul etme
+      yes | $ANDROID_HOME/tools/bin/sdkmanager --licenses
+      
+      # Proje bağımlılıklarını alma
+      # Şu an boş olduğu için bu komut hata vermez
+      flutter pub get
+
+
